@@ -1,18 +1,84 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Dashboard</title>
+    <title>Smart Internship Management System</title>
 </head>
+
 <body>
 
     <h1>Welcome to Smart Internship Management System</h1>
 
     <h2>Hello, {{ user.username }}!</h2>
 
+    <h3>Your Role: {{ role }}</h3>
+
+    <hr>
+
+    <h2>User Information</h2>
+
     <p>Username: {{ user.username }}</p>
-    <p>Email: {{ user.email }}</p>
-    <p>Student ID: {{ user.student_id }}</p>
-    <p>Faculty: {{ user.faculty }}</p>
+    <p>Email: {{ user.email|default:"Not provided" }}</p>
+    <p>Student ID: {{ user.student_id|default:"Not provided" }}</p>
+    <p>Faculty: {{ user.faculty|default:"Not provided" }}</p>
+
+    <hr>
+
+    {% if role == 'Student' %}
+
+        <h2>Student Dashboard</h2>
+
+        <h3>My Requests</h3>
+
+        <p>View and manage your internship requests.</p>
+
+        <a href="{% url 'my_requests' %}">
+            View My Internship Requests
+        </a>
+
+        <h3>My Profile</h3>
+
+        <a href="{% url 'profile' %}">
+            View My Profile
+        </a>
+
+    {% elif role == 'Lecturer' %}
+
+        <h2>Lecturer Dashboard</h2>
+
+        <h3>Review Queue</h3>
+
+        <p>Review and evaluate student internship requests.</p>
+
+        <a href="{% url 'lecturer_dashboard' %}">
+            Open Lecturer Dashboard
+        </a>
+
+    {% elif role == 'Admin' %}
+
+        <h2>Admin Dashboard</h2>
+
+        <h3>User Controls</h3>
+
+        <p>Manage users and system records.</p>
+
+        <a href="/admin/">
+            Manage Users
+        </a>
+
+    {% else %}
+
+        <h2>No Role Assigned</h2>
+
+        <p>Please contact the administrator.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'profile' %}">My Profile</a>
+
+    <br><br>
 
     <a href="{% url 'logout' %}">Logout</a>
 

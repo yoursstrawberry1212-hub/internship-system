@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Smart Internship System - Login</title>
 </head>
+
 <body>
 
     <h1>Smart Internship Management System</h1>
@@ -16,12 +18,25 @@
     {% endif %}
 
     <form method="POST">
+
         {% csrf_token %}
 
         {{ form.as_p }}
 
-        <button type="submit">Login</button>
+        <button type="submit">
+            Login
+        </button>
+
     </form>
+
+    <hr>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'register' %}">
+            Register Here
+        </a>
+    </p>
 
 </body>
 </html>

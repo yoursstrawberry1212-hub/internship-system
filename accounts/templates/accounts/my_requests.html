@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Internship Requests</title>
+</head>
+<body>
+
+    <h1>My Internship Requests</h1>
+
+    <h2>Hello, {{ request.user.username }}!</h2>
+
+    <hr>
+
+    {% if internship_requests %}
+        {% for item in internship_requests %}
+
+            <h3>Request {{ forloop.counter }}</h3>
+
+            <p>Company: {{ item.company_name }}</p>
+
+            <p>Position: {{ item.position }}</p>
+
+            <p>Status: {{ item.status }}</p>
+
+            <hr>
+
+        {% endfor %}
+    {% else %}
+        <p>You have not submitted any internship requests yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

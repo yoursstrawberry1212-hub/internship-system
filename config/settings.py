@@ -123,3 +123,11 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 
 # Login URL
 LOGIN_URL = 'login'
+
+# Django REST Framework Configuration
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.BasicAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+}

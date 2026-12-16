@@ -2,7 +2,8 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import CustomUser, InternshipRequest
+from .models import CustomUser
+from internships.models import InternshipRequest
 
 
 # Challenge B: Custom User Creation Form
@@ -22,7 +23,6 @@ class CustomUserCreationForm(UserCreationForm):
 
     class Meta:
         model = CustomUser
-
         fields = [
             'username',
             'email',
@@ -33,7 +33,6 @@ class CustomUserCreationForm(UserCreationForm):
         ]
 
     def save(self, commit=True):
-
         user = super().save(commit=False)
 
         user.email = self.cleaned_data['email']
@@ -55,6 +54,8 @@ class InternshipRequestForm(forms.ModelForm):
         fields = [
             'company_name',
             'position',
+            'start_date',
+            'end_date',
         ]
 
         widgets = {
@@ -63,5 +64,11 @@ class InternshipRequestForm(forms.ModelForm):
             ),
             'position': forms.TextInput(
                 attrs={'placeholder': 'Enter internship position'}
+            ),
+            'start_date': forms.DateInput(
+                attrs={'type': 'date'}
+            ),
+            'end_date': forms.DateInput(
+                attrs={'type': 'date'}
             ),
         }

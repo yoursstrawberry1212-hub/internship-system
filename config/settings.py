@@ -31,7 +31,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # 3rd Party Packages
+    'rest_framework',
+
+    # Local Applications
     'accounts',
+    'internships',
+
 ]
 
 
@@ -113,6 +119,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Custom User Model Configuration
 AUTH_USER_MODEL = 'accounts.CustomUser'
+
 
 # Login URL
 LOGIN_URL = 'login'

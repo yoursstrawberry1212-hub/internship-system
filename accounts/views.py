@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 
 from .forms import CustomUserCreationForm, InternshipRequestForm
-from .models import InternshipRequest
+from internships.models import InternshipRequest
 
 
 # Step 4.1: User Login
@@ -154,13 +154,15 @@ def lecturer_dashboard(request):
             id=request_id
         )
 
-        if action in ['Approved', 'Rejected']:
-            internship_request.status = action
+        normalized_action = (action or '').upper()
+
+        if normalized_action in ['APPROVED', 'REJECTED']:
+            internship_request.status = normalized_action
             internship_request.save()
 
             messages.success(
                 request,
-                f'Request successfully {action.lower()}!'
+                f'Request successfully {normalized_action.lower()}!'
             )
         else:
             messages.error(request, 'Invalid action.')

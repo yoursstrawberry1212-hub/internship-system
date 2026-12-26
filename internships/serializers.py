@@ -1,71 +1,75 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
-from .models import InternshipRequest
+
+from .models import StudentProfile, InternshipRequest
+
+User = get_user_model()
 
 
-# Challenge A: Nested Student Serializer
-class StudentSerializer(serializers.ModelSerializer):
+class StudentProfileSerializer(serializers.ModelSerializer):
+    user = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all()
+    )
 
-    role = serializers.SerializerMethodField()
+    full_name = serializers.CharField(
+        source='user.get_full_name',
+        read_only=True
+    )
+
+    email = serializers.EmailField(
+        source='user.email',
+        read_only=True
+    )
 
     class Meta:
-        model = get_user_model()
+        model = StudentProfile
         fields = [
-            'username',
+            'id',
+            'user',
+            'student_id',
+            'full_name',
             'email',
-            'role',
+            'gpa',
+            'major'
         ]
 
-    def get_role(self, obj):
-        if obj.is_superuser:
-            return 'ADMIN'
-        elif obj.is_staff:
-            return 'STAFF'
-        return 'STUDENT'
+    def validate_gpa(self, value):
+        if value < 2.00:
+            raise serializers.ValidationError(
+                "GPA must be at least 2.00 to apply for an internship."
+            )
+        return value
 
 
 class InternshipRequestSerializer(serializers.ModelSerializer):
-
-    # Display student details instead of student ID
-    student = StudentSerializer(read_only=True)
+    student_detail = StudentProfileSerializer(
+        source='student',
+        read_only=True
+    )
 
     class Meta:
         model = InternshipRequest
-
         fields = [
             'id',
             'student',
+            'student_detail',
             'company_name',
             'position',
             'start_date',
             'end_date',
             'status',
-            'created_at',
+            'created_at'
         ]
 
-        read_only_fields = [
-            'id',
-            'student',
-            'status',
-            'created_at',
-        ]
+        read_only_fields = ['status', 'created_at']
 
-    # Challenge C: Date Validation
-    def validate(self, attrs):
+    def validate(self, data):
+        start_date = data.get('start_date')
+        end_date = data.get('end_date')
 
-        start_date = attrs.get(
-            'start_date',
-            getattr(self.instance, 'start_date', None)
-        )
+        if start_date and end_date and end_date <= start_date:
+            raise serializers.ValidationError({
+                "end_date": "End date must be strictly after the start date."
+            })
 
-        end_date = attrs.get(
-            'end_date',
-            getattr(self.instance, 'end_date', None)
-        )
-
-        if start_date and end_date and start_date >= end_date:
-            raise serializers.ValidationError(
-                "Start date must be earlier than end date."
-            )
-
-        return attrs
+        return data

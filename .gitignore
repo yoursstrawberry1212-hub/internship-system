@@ -1,10 +1,9 @@
 # Environment variables
 .env
-
-# Python virtual environment
+.venv/
 venv/
-*.pyc
 __pycache__/
-.env
+*.py[cod]
 db.sqlite3
-.DS_Store
+db.sqlite3.backup
+db_backup.sqlite3
